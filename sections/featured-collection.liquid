@@ -134,7 +134,7 @@
               {%- assign skip_card_product_styles = true -%}
             {%- endfor -%}
           {% endpaginate %}
-        {%- else -%}
+        {%- elsif request.page_type != 'index' -%}
           {%- for i in (1..section.settings.columns_desktop) -%}
             <li
               class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"

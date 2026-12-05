@@ -64,7 +64,7 @@
         </div>
       {%- endif -%}
       <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }} <span class="cb-drawer-count">({{ cart.item_count }})</span></h2>
         <button
           class="drawer__close"
           type="button"
@@ -121,7 +121,16 @@
                   </thead>
 
                   <tbody role="rowgroup">
-                    {%- for item in cart.items -%}
+                    {%- assign cb_seen_boxes = '' -%}
+                {%- for item in cart.items -%}
+                  {%- assign cb_box_id = item.properties._box_id -%}
+                  {%- if cb_box_id != blank -%}
+                    {%- assign cb_box_list = cb_seen_boxes | split: '|' -%}
+                    {%- unless cb_box_list contains cb_box_id -%}
+                      <tr class="cb-cart-box-row"><td colspan="4">{% render 'cultreboat-cart-box', box_id: cb_box_id %}</td></tr>
+                      {%- assign cb_seen_boxes = cb_seen_boxes | append: cb_box_id | append: '|' -%}
+                    {%- endunless -%}
+                  {%- else -%}
                       <tr
                         id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                         class="cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
@@ -474,7 +483,8 @@
                           </quantity-popover>
                         </td>
                       </tr>
-                    {%- endfor -%}
+                    {%- endif -%}
+                {%- endfor -%}
                   </tbody>
                 </table>
               </div>
@@ -572,6 +582,7 @@
           </small>
         </div>
 
+        <div class="cb-drawer-links"><button type="button" onclick="this.closest('cart-drawer').close()">{{ 'general.continue_shopping' | t }}</button><a href="{{ routes.cart_url }}">View cart</a></div>
         <!-- CTAs -->
 
         <div class="cart__ctas" {{ block.shopify_attributes }}>

@@ -1,0 +1,43 @@
+<div class="cb-marquee{% unless section.settings.animate %} cb-marquee--still{% endunless %}" style="--cb-marquee-speed: {{ section.settings.speed }}s; --cb-marquee-bg: {{ section.settings.background }}">
+  <div class="cb-marquee__track"><span>{{ section.settings.text | escape }} &nbsp; — &nbsp;</span><span aria-hidden="true">{{ section.settings.text | escape }} &nbsp; — &nbsp;</span></div>
+</div>
+{% schema %}
+{
+  "name": "Cb Marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "CULTREBOAT \u2014 WEAR YOUR CULTURE \u2014 DEFINE YOUR STYLE \u2014 MADE FOR INDIVIDUALITY"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation duration",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#EDE8DF"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Animate marquee",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cb Marquee"
+    }
+  ]
+}
+{% endschema %}

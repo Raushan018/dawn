@@ -17,6 +17,8 @@
         {{- collection.title | escape -}}
       </h1>
 
+      <p class="cb-collection-count">{{ 'products.facets.product_count_simple' | t: count: collection.products_count }}</p>
+
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
       {%- endif -%}

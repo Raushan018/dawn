@@ -1,0 +1,60 @@
+<section class="cb-cover" aria-label="Campaign">
+  <slider-component>
+    <div id="Slider-{{ section.id }}" class="cb-cover__track" tabindex="0" aria-label="Campaign photographs">
+      {% assign images = 'cultreboat-editorial-hero.webp,cultreboat-hero-models.webp,cultreboat-lookbook-2.webp' | split: ',' %}
+      {% for file in images %}
+        <div id="Slide-{{ section.id }}-{{ forloop.index }}" class="cb-cover__slide">
+          {% if forloop.first and section.settings.image != blank %}
+            {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1200, 1800, 2400', sizes: '100vw', fetchpriority: 'high' }}
+          {% else %}
+            <img src="{{ file | asset_url }}" width="1672" height="941" alt="" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="cb-cover__copy">
+      {% if section.settings.heading != blank %}<h2>{{ section.settings.heading | escape }}</h2>{% endif %}
+      {% if section.settings.button_link != blank and section.settings.button_label != blank %}
+        <a class="cb-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">&nearr;</span></a>
+      {% endif %}
+    </div>
+    <div class="cb-cover__controls">
+      <button type="button" name="previous" aria-label="Previous photograph" aria-controls="Slider-{{ section.id }}">&larr;</button>
+      <button type="button" name="next" aria-label="Next photograph" aria-controls="Slider-{{ section.id }}">&rarr;</button>
+    </div>
+  </slider-component>
+</section>
+{% schema %}
+{
+  "name": "CultreBoat hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "CULTREBOAT"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CultreBoat hero"
+    }
+  ]
+}
+{% endschema %}

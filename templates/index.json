@@ -1,51 +1,20 @@
 {
   "sections": {
     "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "type": "cultreboat-hero",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "heading": "WEAR YOUR CULTURE",
+        "button_label": "Explore collection",
+        "button_link": "shopify://collections/all"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
+        "title": "THE CULTREBOAT EDIT",
         "heading_size": "h2",
-        "description": "",
-        "show_description": false,
+        "description": "<p>Pieces to make your own.</p>",
+        "show_description": true,
         "description_style": "body",
         "collection": "all",
         "products_to_show": 8,
@@ -56,20 +25,160 @@
         "view_all_style": "solid",
         "enable_desktop_slider": false,
         "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "image_ratio": "portrait",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "quick_add": "none",
+        "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "marquee": {
+      "type": "cultreboat-marquee",
+      "settings": {
+        "text": "CULTREBOAT  /  CULTURE  /  STREETWEAR  /  COMMUNITY",
+        "background": "#171717"
+      }
+    },
+    "categories": {
+      "type": "cultreboat-collections",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "background": "#EFE2D5"
+      }
+    },
+    "editorial": {
+      "type": "cultreboat-editorial",
+      "settings": {
+        "button_link": "shopify://collections/all",
+        "campaign_layout": true,
+        "description": "Streetwear with room for your own point of view."
+      }
+    },
+    "arrivals": {
+      "type": "cultreboat-arrivals",
+      "settings": {
+        "background": "#EFE2D5"
+      }
+    },
+    "box_promo": {
+      "type": "cultreboat-box-promo",
+      "blocks": {
+        "one": {
+          "type": "product",
+          "settings": {}
+        },
+        "two": {
+          "type": "product",
+          "settings": {}
+        },
+        "three": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ],
+      "settings": {
+        "background": "#15120F"
+      }
+    },
+    "benefits": {
+      "type": "cultreboat-benefits",
+      "blocks": {
+        "secure": {
+          "type": "benefit",
+          "settings": {
+            "icon": "◇",
+            "title": "Secure checkout",
+            "description": "Shop with confidence."
+          }
+        },
+        "style": {
+          "type": "benefit",
+          "settings": {
+            "icon": "✳",
+            "title": "Personalized style",
+            "description": "Make the look your own."
+          }
+        },
+        "curated": {
+          "type": "benefit",
+          "settings": {
+            "icon": "◌",
+            "title": "Curated collections",
+            "description": "An edit for individuality."
+          }
+        },
+        "support": {
+          "type": "benefit",
+          "settings": {
+            "icon": "↗",
+            "title": "Customer support",
+            "description": "Here when you need us."
+          }
+        }
+      },
+      "block_order": [
+        "secure",
+        "style",
+        "curated",
+        "support"
+      ],
+      "settings": {
+        "background": "#EDE8DF"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "BE PART OF THE CULTURE.",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Discover new collections, exclusive updates and the latest from CultreBoat.</p>"
+          }
+        },
+        "email": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email"
+      ],
+      "settings": {
+        "full_width": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
     "image_banner",
-    "featured_collection"
+    "marquee",
+    "categories",
+    "featured_collection",
+    "editorial",
+    "arrivals",
+    "box_promo",
+    "benefits",
+    "newsletter"
   ]
 }

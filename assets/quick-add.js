@@ -21,16 +21,22 @@ if (!customElements.get('quick-add-modal')) {
       }
 
       show(opener) {
+        const error = opener.closest('.quick-add')?.querySelector('.cb-quick-error');
+        if (error) error.hidden = true;
         opener.setAttribute('aria-disabled', true);
         opener.classList.add('loading');
         opener.querySelector('.loading__spinner').classList.remove('hidden');
 
         fetch(opener.getAttribute('data-product-url'))
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error('Quick shop could not be loaded');
+            return response.text();
+          })
           .then((responseText) => {
             const responseHTML = new DOMParser().parseFromString(responseText, 'text/html');
             const productElement = responseHTML.querySelector('product-info');
 
+            if (!productElement) throw new Error('Product information unavailable');
             this.preprocessHTML(productElement);
             HTMLUpdateUtility.setInnerHTML(this.modalContent, productElement.outerHTML);
 
@@ -42,6 +48,9 @@ if (!customElements.get('quick-add-modal')) {
             this.modalContent.querySelector('product-component')?.dispatchViewEvent?.();
 
             super.show(opener);
+          })
+          .catch(() => {
+            if (error) error.hidden = false;
           })
           .finally(() => {
             opener.removeAttribute('aria-disabled');

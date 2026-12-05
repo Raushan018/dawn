@@ -1,0 +1,20 @@
+{% liquid
+  assign box_total = 0
+  assign box_count = 0
+  assign box_lines = 0
+  for box_item in cart.items
+    if box_item.properties._box_id == box_id
+      assign box_lines = box_lines | plus: 1
+      assign box_total = box_total | plus: box_item.final_line_price
+      assign box_count = box_count | plus: box_item.quantity
+    endif
+  endfor
+%}
+<div class="cb-cart-box" data-box-id="{{ box_id | escape }}">
+  <div class="cb-cart-box__header"><div><strong>YOUR CULTREBOAT BOX</strong><span>{{ box_count }} CURATED {% if box_count == 1 %}PIECE{% else %}PIECES{% endif %}</span></div><strong>{{ box_total | money }}</strong></div>
+  {% if box_count != 3 or box_lines != 3 %}<p class="cb-cart-box__warning">This box is incomplete. Remove it and build a new box.</p>{% endif %}
+  <ul class="cb-cart-box__items" role="list">{% for box_item in cart.items %}{% if box_item.properties._box_id == box_id %}
+    <li class="cb-cart-box__item">{% if box_item.image %}{{ box_item.image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100, 150, 200', sizes: '80px' }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{% endif %}<div><a href="{{ box_item.url }}">{{ box_item.product.title | escape }}</a>{% unless box_item.product.has_only_default_variant %}<p>{{ box_item.variant.title | escape }}</p>{% endunless %}{% if box_item.quantity != 1 %}<p>Quantity: {{ box_item.quantity }}</p>{% endif %}<span>{{ box_item.final_line_price | money }}</span></div></li>
+  {% endif %}{% endfor %}</ul>
+  <button type="button" class="cb-cart-box__remove" data-cb-remove-box="{{ box_id | escape }}">Remove entire box</button><p class="cb-cart-box__error" role="alert" hidden></p>
+</div>

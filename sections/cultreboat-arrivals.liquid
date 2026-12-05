@@ -1,0 +1,82 @@
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<section class="cb-section{% if section.settings.animate %} cb-reveal{% endif %}" style="--cb-section-bg: {{ section.settings.background }}; --cb-section-space: {{ section.settings.spacing }}px"><div class="cb-container"><div class="cb-arrivals__header"><div><p class="cb-kicker">{{ section.settings.eyebrow | escape }}</p><h2 class="cb-heading">{{ section.settings.heading | escape }}</h2></div><div class="cb-arrivals__controls"><button type="button" data-cb-prev aria-label="Previous products">←</button><button type="button" data-cb-next aria-label="Next products">→</button></div></div><div class="cb-arrivals" data-cb-carousel><div class="cb-arrivals__track" tabindex="0" aria-label="{{ section.settings.heading | escape }}">{% for product in section.settings.collection.products limit: section.settings.products_to_show %}<div class="cb-arrivals__item">{% render 'card-product', card_product: product, media_aspect_ratio: 'portrait', show_secondary_image: true, section_id: section.id, quick_add: section.settings.quick_add %}</div>{% else %}{% if request.design_mode %}<p>Select a collection with products.</p>{% endif %}{% endfor %}</div><div class="cb-arrivals__progress" aria-hidden="true"><span></span></div></div></div></section>
+{% schema %}
+{
+  "name": "Cb Arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE LATEST"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F7F5F0"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Section spacing",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Enable reveal animation",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "label": "Quick add",
+      "options": [
+        {
+          "value": "none",
+          "label": "Off"
+        },
+        {
+          "value": "standard",
+          "label": "On"
+        }
+      ],
+      "default": "standard"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cb Arrivals"
+    }
+  ]
+}
+{% endschema %}

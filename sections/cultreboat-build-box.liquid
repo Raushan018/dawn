@@ -1,0 +1,70 @@
+{{ 'cultreboat-build-box.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cultreboat-build-box.js' | asset_url }}" defer></script>
+<section class="cb-builder{% unless section.settings.animate %} cb-builder--no-motion{% endunless %}" data-cb-builder data-section-id="{{ section.id }}" data-currency="{{ cart.currency.iso_code | escape }}" data-locale="{{ request.locale.iso_code | escape }}" style="--builder-bg:{{ section.settings.background }};--builder-spacing:{{ section.settings.spacing }}px;--builder-columns:{{ section.settings.columns }}">
+  <div class="cb-container">
+    <header class="cb-builder__intro"><p class="cb-kicker">{{ section.settings.eyebrow | escape }}</p><h1 class="cb-heading">{{ section.settings.heading | escape }}</h1><h2>{{ section.settings.subheading | escape }}</h2><p>{{ section.settings.description | escape }}</p></header>
+    <noscript><p>JavaScript is required to build a box. You can still browse and shop products individually.</p></noscript>
+    <div class="cb-builder__layout"><div>
+      {% if section.settings.collection != blank %}
+        <div class="cb-builder__filters"><label>Search products <input type="search" data-box-search placeholder="Search products"></label><label>Category <select data-box-category><option value="">All categories</option></select></label></div>
+        <p class="cb-builder__filter-status" data-box-filter-status role="status"></p>
+        {% paginate section.settings.collection.products by section.settings.products_per_page %}
+          <div class="cb-builder__grid" data-box-grid>
+            {% for product in section.settings.collection.products %}
+              <article class="cb-builder-product" data-box-product data-product-id="{{ product.id }}" data-product-type="{{ product.type | escape }}" data-product-title="{{ product.title | escape }}">
+                <div class="cb-builder-product__image">{% if product.featured_image %}{{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '250, 400, 600, 800', sizes: '(min-width: 990px) 25vw, 50vw' }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{% endif %}</div>
+                <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3><p>{{ product.price | money }}</p>
+                <label for="BoxVariant-{{ section.id }}-{{ product.id }}">Size / color / option</label>
+                <select id="BoxVariant-{{ section.id }}-{{ product.id }}" data-box-variant {% unless product.available %}disabled{% endunless %}>
+                  {% for variant in product.variants %}
+                    {% liquid
+                      assign eligible = variant.available
+                      if product.requires_selling_plan or variant.quantity_rule.min > 1 or variant.quantity_rule.increment > 1
+                        assign eligible = false
+                      endif
+                    %}
+                    <option value="{{ variant.id }}" data-price="{{ variant.price }}" data-label="{{ variant.title | escape }}" {% unless eligible %}disabled{% endunless %}>{{ variant.title | escape }} — {{ variant.price | money }}{% unless eligible %} — Unavailable{% endunless %}</option>
+                  {% endfor %}
+                </select>
+                <button type="button" class="cb-builder-product__select" data-box-select {% unless product.available %}disabled{% endunless %}>{{ section.settings.select_label | escape }}</button>
+              </article>
+            {% endfor %}
+          </div>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}" class="cb-button cb-button--glass cb-builder__more" data-box-more>Load more products <span aria-hidden="true">→</span></a>{% endif %}
+        {% endpaginate %}
+        <p data-box-empty hidden>{{ section.settings.empty_message | escape }}</p>
+      {% else %}<p>{{ section.settings.empty_message | escape }}</p>{% endif %}
+    </div>
+    <aside class="cb-box-summary cb-glass" data-box-summary aria-label="Your box">
+      <details class="cb-box-summary__details" open><summary tabindex="-1"><span>YOUR CULTREBOAT BOX</span><span data-box-count>0 of 3 selected</span></summary>
+        <div class="cb-box-summary__progress" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="cb-box-summary__slots" data-box-slots></div>
+      </details>
+      <div class="cb-box-summary__total"><span>Total</span><strong data-box-total></strong></div>
+      <p class="cb-box-summary__status" data-box-status role="status" aria-live="polite">Choose three distinct products.</p>
+      <p class="cb-box-summary__error" data-box-error role="alert" hidden></p>
+      <button type="button" class="cb-box-summary__add" data-box-add disabled>{{ section.settings.add_label | escape }}</button>
+    </aside></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "CultreBoat Build Box",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A PERSONAL EDIT" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "BUILD YOUR BOX." },
+    { "type": "text", "id": "subheading", "label": "Supporting heading", "default": "THREE PIECES. ONE BOX. YOUR CULTURE." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Choose three pieces that reflect your individuality and create your own curated CultreBoat box." },
+    { "type": "collection", "id": "collection", "label": "Eligible products collection" },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Desktop columns", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "text", "id": "select_label", "label": "Select button label", "default": "Select product" },
+    { "type": "text", "id": "add_label", "label": "Add box button label", "default": "Add box to cart" },
+    { "type": "text", "id": "empty_message", "label": "Empty state", "default": "No products found. Choose an eligible collection in the theme editor." },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F7F5F0" },
+    { "type": "range", "id": "spacing", "label": "Section spacing", "min": 24, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "checkbox", "id": "animate", "label": "Enable selection animations", "default": true }
+  ],
+  "presets": [{ "name": "CultreBoat Build Box" }]
+}
+{% endschema %}

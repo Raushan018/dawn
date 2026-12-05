@@ -81,7 +81,16 @@
               </thead>
 
               <tbody>
+                {%- assign cb_seen_boxes = '' -%}
                 {%- for item in cart.items -%}
+                  {%- assign cb_box_id = item.properties._box_id -%}
+                  {%- if cb_box_id != blank -%}
+                    {%- assign cb_box_list = cb_seen_boxes | split: '|' -%}
+                    {%- unless cb_box_list contains cb_box_id -%}
+                      <tr class="cb-cart-box-row"><td colspan="4">{% render 'cultreboat-cart-box', box_id: cb_box_id %}</td></tr>
+                      {%- assign cb_seen_boxes = cb_seen_boxes | append: cb_box_id | append: '|' -%}
+                    {%- endunless -%}
+                  {%- else -%}
                   <tr
                     class="cart-item {% if item.parent_relationship.parent != null %}cart-item__nested-line{% endif %}"
                     id="CartItem-{{ item.index | plus: 1 }}"
@@ -445,6 +454,7 @@
                       </div>
                     </td>
                   </tr>
+                {%- endif -%}
                 {%- endfor -%}
               </tbody>
             </table>

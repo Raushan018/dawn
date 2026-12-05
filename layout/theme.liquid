@@ -319,9 +319,15 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {{ 'cultreboat.css' | asset_url | stylesheet_tag }}
+    {% if settings.cart_type == 'drawer' or request.page_type == 'cart' or template.suffix == 'build-your-box' %}
+      {{ 'cultreboat-cart.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'cultreboat-cart.js' | asset_url }}" defer></script>
+    {% endif %}
+    <script src="{{ 'cultreboat.js' | asset_url }}" defer="defer"></script>
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="{% if request.page_type == 'index' %}template-index {% endif %}gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

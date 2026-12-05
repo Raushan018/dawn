@@ -211,6 +211,7 @@
                 {%- when 'custom_liquid' -%}
                   {{ block.settings.custom_liquid }}
                 {%- when 'collapsible_tab' -%}
+                  {%- if block.settings.content != blank or block.settings.page.content != blank -%}
                   <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
                     <details id="Details-{{ block.id }}-{{ section.id }}">
                       <summary>
@@ -228,6 +229,7 @@
                       </div>
                     </details>
                   </div>
+                  {%- endif -%}
                 {%- when 'quantity_selector' -%}
                   <div
                     id="Quantity-Form-{{ section.id }}"
@@ -453,6 +455,7 @@
                     {%- endif -%}
                   </div>
                 {%- when 'popup' -%}
+                  {%- if block.settings.page.content != blank -%}
                   <modal-opener
                     class="product-popup-modal__opener quick-add-hidden"
                     data-modal="#PopupModal-{{ block.id }}"
@@ -467,6 +470,7 @@
                       {{ block.settings.text | default: block.settings.page.title | escape }}
                     </button>
                   </modal-opener>
+                  {%- endif -%}
                 {%- when 'share' -%}
                   {% liquid
                     assign share_url = product.selected_variant.url | default: product.url | prepend: request.origin
@@ -749,6 +753,10 @@
     </div>
   </product-component>
 </product-info>
+<div class="cb-sticky-buy" data-cb-sticky-buy data-section-id="{{ section.id }}" hidden>
+  <div class="cb-sticky-buy__details"><span data-cb-sticky-price></span><span data-cb-sticky-variant></span></div>
+  <button class="cb-sticky-buy__button" type="button" data-cb-sticky-submit>{{ 'products.product.add_to_cart' | t }}</button>
+</div>
 
 {% schema %}
 {

@@ -1,0 +1,82 @@
+<section class="cb-section{% if section.settings.animate %} cb-reveal{% endif %}" style="--cb-section-bg: {{ section.settings.background }}; --cb-section-space: {{ section.settings.spacing }}px"><div class="cb-container"><div class="cb-section__intro"><p class="cb-kicker">{{ section.settings.eyebrow | escape }}</p><h2 class="cb-heading">{{ section.settings.heading | escape }}</h2></div>
+<div class="cb-category-controls"><button type="button" data-category-prev aria-label="Previous images">&#8592;</button><button type="button" data-category-next aria-label="Next images">&#8594;</button></div><div class="cb-categories" data-category-track tabindex="0" aria-label="Fashion collections">{% for block in section.blocks %}{% assign collection = block.settings.collection %}{% if collection != blank %}<a class="cb-category" href="{{ collection.url }}" {{ block.shopify_attributes }}><div class="cb-category__image">{% assign image = collection.featured_image | default: collection.products.first.featured_image %}{% if image != blank %}{{ image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '375, 550, 750, 1000, 1200', sizes: '(min-width: 750px) 50vw, 100vw' }}{% else %}{{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}{% endif %}</div><div class="cb-category__label cb-glass"><span>{{ collection.title | escape }}<small>{{ collection.all_products_count }} {{ section.settings.count_label | escape }}</small></span><span class="cb-arrow" aria-hidden="true">↗</span></div></a>{% elsif request.design_mode %}<div class="cb-category cb-category--empty" {{ block.shopify_attributes }}>Select a collection</div>{% endif %}{% endfor %}{% if section.blocks.size == 0 %}
+  {% assign photos = 'cultreboat-lookbook-1.webp,cultreboat-lookbook-2.webp,cultreboat-campaign-hero.webp,cultreboat-editorial-hero.webp' | split: ',' %}
+  {% assign titles = 'The Streetwear Edit,The Modern Edit,The Outerwear Edit,The Everyday Edit' | split: ',' %}
+  {% for photo in photos %}
+    <a class="cb-category cb-category--lookbook" href="{{ routes.all_products_collection_url }}">
+      <div class="cb-category__image">
+        <img src="{{ photo | asset_url }}" alt="" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="cb-category__label">
+        <span>{{ titles[forloop.index0] | upcase }}</span>
+        <span class="cb-arrow" aria-hidden="true">&#8599;</span>
+      </div>
+    </a>
+  {% endfor %}
+{% endif %}</div></div></section>
+{% schema %}
+{
+  "name": "Cb Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "EXPLORE THE EDIT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SHOP BY CATEGORY"
+    },
+    {
+      "type": "text",
+      "id": "count_label",
+      "label": "Product count label",
+      "default": "products"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F7F5F0"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Section spacing",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Enable reveal animation",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cb Collections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}
